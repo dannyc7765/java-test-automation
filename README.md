@@ -82,7 +82,7 @@ GitHub Actions runs the suite on every push and publishes the report from `main`
 
 ## Built with Claude Code
 
-This project was built with [Claude Code](https://claude.com/claude-code) under my direction. I set the requirements, the quality rules and what counts as done. Claude Code wrote the code and ran the checks.
+Built with Claude Code under my direction.
 
 ## License
 
