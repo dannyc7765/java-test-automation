@@ -12,7 +12,7 @@ from collections import Counter
 from common import RESULTS, ROOT, compose, read_results
 
 runs = int(sys.argv[1]) if len(sys.argv) > 1 else 10
-lines, failures, skipped, all_names = [], Counter(), Counter(), set()
+lines, failures, all_names = [], Counter(), set()
 for run in range(1, runs + 1):
     project, build = "jta-repeat", "target-repeat"
     log = ROOT / "target" / f"repeat-{run}.log"
@@ -26,7 +26,6 @@ for run in range(1, runs + 1):
     count = Counter(results.values())
     all_names |= results.keys()
     failures.update(name for name, state in results.items() if state == "failed")
-    skipped.update(name for name, state in results.items() if state == "skipped")
     lines.append(f"| {run} | {len(results)} | {count['passed']} | {count['failed']} | {count['skipped']} "
                  f"| {seconds} s | {code} |")
     print(lines[-1], flush=True)
@@ -34,7 +33,7 @@ for run in range(1, runs + 1):
 flaky = {name: n for name, n in failures.items() if n < runs}
 report = [f"# {runs} full runs", "",
           f"Command: `python scripts/repeat_runs.py {runs}`. Every run used new containers and no retries.", "",
-          "| Run | Test cases | Passed | Failed | Known-bug skips | Time | Exit code |", "|---|---|---|---|---|---|---|",
+          "| Run | Test cases | Passed | Failed | Skipped | Time | Exit code |", "|---|---|---|---|---|---|---|",
           *lines, "",
           f"- Failures across all runs: **{sum(failures.values())}**",
           f"- Flaky test cases (failed in some runs, passed in others): **{len(flaky)}** of {len(all_names)}"]

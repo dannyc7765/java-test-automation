@@ -7,7 +7,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 import dev.dannyc.tests.support.Database;
-import dev.dannyc.tests.support.KnownBug;
 import dev.dannyc.tests.support.Ledger;
 import dev.dannyc.tests.support.TestData;
 import dev.dannyc.tests.support.User;
@@ -159,6 +158,6 @@ class PurchaseTest {
     void refusesNul() {
         User user = TestData.userWithBalance("100.00");
 
-        KnownBug.BUG_2.expectStatus(buy(user, "nul\u0000sku", 1), 422);
+        assertThat(buy(user, "nul\u0000sku", 1).statusCode()).isEqualTo(422);
     }
 }

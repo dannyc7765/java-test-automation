@@ -1,6 +1,5 @@
 package dev.dannyc.tests.api;
 
-import static dev.dannyc.tests.support.KnownBug.BUG_3;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import dev.dannyc.tests.support.Database;
@@ -39,7 +38,7 @@ class InvalidUnicodeTest {
 
         assertThat(Database.usersNamed(username)).isEmpty();
         assertThat(Database.usersWithEmail(email)).isEmpty();
-        BUG_3.expectStatus(response, 422);
+        assertThat(response.statusCode()).isEqualTo(422);
     }
 
     @ParameterizedTest(name = "in the {0}")
@@ -51,7 +50,7 @@ class InvalidUnicodeTest {
                 field.equals("username") ? BAD : TestData.unique("nobody"),
                 field.equals("password") ? BAD : TestData.PASSWORD));
 
-        BUG_3.expectStatus(response, 422);
+        assertThat(response.statusCode()).isEqualTo(422);
     }
 
     @ParameterizedTest(name = "in {0}")
@@ -70,7 +69,7 @@ class InvalidUnicodeTest {
         Response response = PurchaseApi.purchase(user.bearer(), body, null);
 
         before.assertUnchanged(user, product);
-        BUG_3.expectStatus(response, 422);
+        assertThat(response.statusCode()).isEqualTo(422);
     }
 
     @Test

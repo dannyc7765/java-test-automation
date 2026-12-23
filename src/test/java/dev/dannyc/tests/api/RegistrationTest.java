@@ -6,7 +6,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.params.provider.Arguments.arguments;
 
 import dev.dannyc.tests.support.Database;
-import dev.dannyc.tests.support.KnownBug;
 import dev.dannyc.tests.support.PurchaseApi;
 import dev.dannyc.tests.support.Simultaneously;
 import dev.dannyc.tests.support.TestData;
@@ -131,20 +130,20 @@ class RegistrationTest {
         assertThat(Database.usersNamed(username)).hasSize(1);
     }
 
-    static Stream<Arguments> knownBugs() {
+    static Stream<Arguments> unstorableText() {
         return Stream.of(
-                arguments("username of 101 characters", KnownBug.BUG_1, "username", "u".repeat(101)),
-                arguments("email of 256 characters", KnownBug.BUG_1, "email", "e".repeat(256)),
-                arguments("NUL in username", KnownBug.BUG_2, "username", "nul\u0000name"));
+                arguments("username of 101 characters", "username", "u".repeat(101)),
+                arguments("email of 256 characters", "email", "e".repeat(256)),
+                arguments("NUL in username", "username", "nul\u0000name"));
     }
 
     @ParameterizedTest(name = "{0}")
-    @MethodSource("knownBugs")
+    @MethodSource("unstorableText")
     @DisplayName("refuses text the database cannot store with 422")
-    void refusesUnstorableText(String description, KnownBug bug, String field, String value) {
+    void refusesUnstorableText(String description, String field, String value) {
         Map<String, Object> body = registration();
         body.put(field, value);
 
-        bug.expectStatus(PurchaseApi.register(body), 422);
+        assertThat(PurchaseApi.register(body).statusCode()).isEqualTo(422);
     }
 }

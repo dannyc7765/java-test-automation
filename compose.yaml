@@ -3,7 +3,7 @@ name: java-test-automation
 
 # The API is built from its own repository at one exact commit. Set API_SOURCE to a local
 # folder to test a modified copy (scripts/mutation_check.py does this).
-x-api-source: &api-source ${API_SOURCE:-https://github.com/dannyc7765/transactional-api-engine.git#bdfbb20b0d4715243ee16e60ac4666492b00d717}
+x-api-source: &api-source ${API_SOURCE:-https://github.com/dannyc7765/transactional-api-engine.git#ab3e69f286574b763fa8da382b86730fc95e8cfb}
 
 # Throwaway values for a local test database and token key. They protect nothing.
 x-test-credentials: &test-credentials

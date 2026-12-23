@@ -2,7 +2,6 @@ package dev.dannyc.tests.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import dev.dannyc.tests.support.KnownBug;
 import dev.dannyc.tests.support.PurchaseApi;
 import dev.dannyc.tests.support.TestData;
 import dev.dannyc.tests.support.Tokens;
@@ -49,6 +48,6 @@ class LoginTest {
     @DisplayName("refuses a NUL character in the username")
     void refusesNul() {
         // 401 (no such user) and 422 (invalid text) would both be sensible; 422 matches registration.
-        KnownBug.BUG_2.expectStatus(PurchaseApi.login("nul\u0000name", TestData.PASSWORD), 422);
+        assertThat(PurchaseApi.login("nul\u0000name", TestData.PASSWORD).statusCode()).isEqualTo(422);
     }
 }

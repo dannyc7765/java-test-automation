@@ -1,9 +1,10 @@
 # Results
 
-Both files are written by the scripts named in them. Nothing is edited by hand.
+These files are written by the scripts named in them. Nothing is edited by hand.
 
 - [bug-injection.md](bug-injection.md): which deliberately broken copies of the API the tests caught.
 - [repeat-runs.md](repeat-runs.md): 10 full runs on new containers.
+- [commit-bdfbb20.md](commit-bdfbb20.md): the suite against the API commit before its three bugs were fixed.
 
 ## Missed bugs
 
