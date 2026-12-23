@@ -1,0 +1,8 @@
+target*/
+.target/
+.allure/
+.idea/
+*.iml
+.vscode/
+.env
+__pycache__/
