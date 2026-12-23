@@ -11,7 +11,9 @@
 | 10 of 12 injected bugs caught (the first attempt caught 9; see `results/README.md`) | `python scripts/mutation_check.py` |
 | 0 failures and 0 flaky tests in 10 full runs | `python scripts/repeat_runs.py 10` |
 
+## Published
+- Public repository, GitHub Actions and the Allure report on GitHub Pages. The first CI run passed: 77 cases, 72 passed, 5 skipped, 0 failed (`gh run view 51320763756`).
+
 ## Next
-1. Daniel approves the README and file list.
-2. Create the public repository, push, set GitHub Pages to deploy from GitHub Actions, and get CI green.
-3. Hand over links, verified numbers and four resume bullets.
+1. The fix for both API bugs is a pull request in transactional-api-engine. It is merged only after Daniel approves.
+2. After the merge: update the pinned commit in `compose.yaml`, rerun every command above, and update `README.md`, `BUGS.md`, `results/` and this file.
