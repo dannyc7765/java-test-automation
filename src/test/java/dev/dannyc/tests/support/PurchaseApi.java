@@ -19,12 +19,16 @@ public final class PurchaseApi {
         return given().baseUri(Settings.API_URL).contentType(ContentType.JSON).filter(LOG);
     }
 
-    public static Response register(Map<String, ?> body) {
+    public static Response register(Object body) {
         return request().body(body).post("/users");
     }
 
     public static Response login(String username, String password) {
-        return request().body(Map.of("username", username, "password", password)).post("/auth/token");
+        return login(Map.of("username", username, "password", password));
+    }
+
+    public static Response login(Object body) {
+        return request().body(body).post("/auth/token");
     }
 
     public static Response buy(User user, String productId, int quantity) {

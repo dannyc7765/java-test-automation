@@ -12,7 +12,8 @@ import io.restassured.response.Response;
  */
 public enum KnownBug {
     BUG_1("a username over 100 or email over 255 characters answers 500 instead of 422"),
-    BUG_2("a NUL character in a text field answers 500 instead of 422");
+    BUG_2("a NUL character in a text field answers 500 instead of 422"),
+    BUG_3("text that is not valid Unicode answers 500 instead of 422");
 
     private final String summary;
 
